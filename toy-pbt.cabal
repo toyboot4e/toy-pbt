@@ -1,0 +1,55 @@
+cabal-version: 3.14
+name: toy-pbt
+version: 0.1.0.0
+-- synopsis:
+-- description:
+homepage: https://github.com/toyboot4e/toy-pbt
+license: CC0-1.0
+license-file: LICENSE
+author: toyboot4e
+maintainer: toyboot4e@gmail.com
+-- copyright:
+category: Testing
+build-type: Simple
+extra-doc-files:
+  CHANGELOG.md
+  README.md
+
+-- extra-source-files:
+common extensions
+  default-language: GHC2021
+
+common ghc-options
+  ghc-options:
+    -Wall
+    -Widentities
+
+common rts-options
+  ghc-options:
+    -rtsopts
+    -threaded
+    -with-rtsopts=-N
+
+library
+  import: extensions
+  import: ghc-options
+  exposed-modules: MyLib
+  -- other-modules:
+  -- other-extensions:
+  build-depends: base ^>=4.21.3.0
+  hs-source-dirs: src
+  default-language: GHC2024
+
+test-suite toy-pbt-test
+  import: extensions
+  import: ghc-options
+  import: rts-options
+  default-language: GHC2024
+  -- other-modules:
+  -- other-extensions:
+  type: exitcode-stdio-1.0
+  hs-source-dirs: test
+  main-is: Main.hs
+  build-depends:
+    base ^>=4.21.3.0,
+    toy-pbt,
