@@ -1,4 +1,5 @@
-{
+# https://github.com/ubugeeei-prod/tynix
+({
   description = "toy-pbt";
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -108,4 +109,4 @@
         }
       );
     };
-}
+} :: NixFlake)

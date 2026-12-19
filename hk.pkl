@@ -3,7 +3,7 @@ import "hk:/Builtins.pkl"
 
 local formatSteps = new Mapping<String, Step> {
   ["tynix"] {
-    glob = List("flake.tynix", "tynix.config.tynix", "types/**/*.d.tynix")
+    glob = List("flake.tynix", "tynix.config.tynix", "nix/types/**/*.d.tynix")
     check = "tynix-check"
     fix = "tynix compile flake.tynix -o flake.nix && treefmt flake.nix"
     stage = List("flake.nix")

@@ -5,16 +5,13 @@ type TreefmtBuild = {
 
 type TreefmtNixInput = {
   lib :: {
-    evalModule :: NixpkgsPkgs -> Path -> { config :: { build :: TreefmtBuild; ... }; ... };
-    ...
+    evalModule :: NixpkgsPkgs -> Path -> { config :: { build :: TreefmtBuild; }; };
   };
-  ...
 };
 
 type TynixInput = {
   outPath :: String;
-  packages :: AttrsOf { default :: NixpkgsDerivation; ... };
-  ...
+  packages :: AttrsOf { default :: NixpkgsDerivation; };
 };
 
 type SystemArgs = {
