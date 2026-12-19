@@ -16,11 +16,18 @@ local formatSteps = new Mapping<String, Step> {
   }
 }
 
+local lintSteps = new Mapping<String, Step> {
+  ["zizmor"] = Builtins.zizmor
+}
+
 hooks {
   ["pre-commit"] {
     fix = true
     stash = "git"
-    steps = formatSteps
+    steps {
+      ...formatSteps
+      ...lintSteps
+    }
   }
   ["commit-msg"] {
     steps {
@@ -28,7 +35,10 @@ hooks {
     }
   }
   ["check"] {
-    steps = formatSteps
+    steps {
+      ...formatSteps
+      ...lintSteps
+    }
   }
   ["fix"] {
     fix = true

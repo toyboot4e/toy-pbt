@@ -95,6 +95,7 @@
               pkgs.hk
               pkgs.just
               pkgs.watchexec
+              pkgs.zizmor
               tynixPkg
               tynixCheck
               doctestCabal
