@@ -1,4 +1,5 @@
 amends "hk:/Config.pkl"
+import "hk:/Builtins.pkl"
 
 local formatSteps = new Mapping<String, Step> {
   ["tynix"] {
@@ -20,6 +21,11 @@ hooks {
     fix = true
     stash = "git"
     steps = formatSteps
+  }
+  ["commit-msg"] {
+    steps {
+      ["conventional-commit"] = Builtins.check_conventional_commit
+    }
   }
   ["check"] {
     steps = formatSteps
