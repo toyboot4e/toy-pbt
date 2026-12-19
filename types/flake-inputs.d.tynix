@@ -1,0 +1,24 @@
+type TreefmtBuild = {
+  wrapper :: NixpkgsDerivation;
+  check :: dynamic -> NixpkgsDerivation;
+};
+
+type TreefmtNixInput = {
+  lib :: {
+    evalModule :: NixpkgsPkgs -> Path -> { config :: { build :: TreefmtBuild; ... }; ... };
+    ...
+  };
+  ...
+};
+
+type TynixInput = {
+  outPath :: String;
+  packages :: AttrsOf { default :: NixpkgsDerivation; ... };
+  ...
+};
+
+type SystemArgs = {
+  pkgs :: NixpkgsPkgs;
+  system :: String;
+  treefmt :: TreefmtBuild;
+};

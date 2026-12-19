@@ -6,13 +6,17 @@
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    tynix = {
+      url = "github:ubugeeei-prod/tynix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
-
   outputs =
     {
       self,
       nixpkgs,
       treefmt-nix,
+      tynix,
     }:
     let
       forAllSystems =
@@ -23,21 +27,23 @@
             pkgs = nixpkgs.legacyPackages.${system};
           in
           f {
-            inherit pkgs;
+            inherit pkgs system;
             treefmt = (treefmt-nix.lib.evalModule pkgs ./treefmt.nix).config.build;
           }
         );
     in
     {
       packages = forAllSystems (
-        { pkgs, ... }:
-        {
+        { pkgs, ... }: {
           default = pkgs.haskellPackages.callCabal2nix "toy-pbt" self { };
         }
       );
-
       devShells = forAllSystems (
-        { pkgs, treefmt }:
+        {
+          pkgs,
+          system,
+          treefmt,
+        }:
         {
           default = pkgs.mkShell {
             packages = with pkgs.haskellPackages; [
@@ -46,16 +52,17 @@
               haskell-language-server
               treefmt.wrapper
               pkgs.hk
+              tynix.packages.${system}.default
             ];
+            shellHook = ''
+              ln -sfn ${tynix}/registry .tynix-registry
+            '';
           };
         }
       );
-
       formatter = forAllSystems ({ treefmt, ... }: treefmt.wrapper);
-
       checks = forAllSystems (
-        { treefmt, ... }:
-        {
+        { treefmt, ... }: {
           formatting = treefmt.check self;
         }
       );
