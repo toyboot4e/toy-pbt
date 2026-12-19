@@ -95,6 +95,7 @@
               pkgs.hk
               pkgs.just
               pkgs.watchexec
+              pkgs.gh-actions-lock
               pkgs.zizmor
               tynixPkg
               tynixCheck
