@@ -33,7 +33,7 @@ common rts-options
 library
   import: extensions
   import: ghc-options
-  exposed-modules: MyLib
+  exposed-modules: ToyPbt
   -- other-modules:
   -- other-extensions:
   build-depends: base ^>=4.21.3.0
