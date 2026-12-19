@@ -45,6 +45,7 @@
               cabal-install
               haskell-language-server
               treefmt.wrapper
+              pkgs.hk
             ];
           };
         }
