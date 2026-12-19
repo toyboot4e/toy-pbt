@@ -21,4 +21,6 @@ type SystemArgs = {
   pkgs :: NixpkgsPkgs;
   system :: String;
   treefmt :: TreefmtBuild;
+  tynixPkg :: NixpkgsDerivation;
+  tynixCheck :: NixpkgsDerivation;
 };

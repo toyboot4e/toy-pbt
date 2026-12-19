@@ -1,5 +1,7 @@
 {
   name = "toy-pbt";
+  entries = [ ./flake.tynix ];
+  declarationDir = ./types;
   declarationPacks = [ ./.tynix-registry/ecosystem ];
   builtins = true;
 }
