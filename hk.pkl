@@ -17,7 +17,20 @@ local formatSteps = new Mapping<String, Step> {
 }
 
 local lintSteps = new Mapping<String, Step> {
-  ["zizmor"] = Builtins.zizmor
+  // zizmor reads actions.lock but crashes when given it as an input, so lint the whole repository.
+  ["zizmor"] = (Builtins.zizmor) {
+    glob = List(
+      ".github/workflows/*.yml",
+      ".github/workflows/*.yaml",
+      ".github/workflows/actions.lock",
+      ".github/dependabot.yml",
+      "**/action.yml",
+      "**/action.yaml"
+    )
+    check = "zizmor --no-progress ."
+    fix = "zizmor --no-progress --fix ."
+  }
+  ["gh-actions-lock"] = Builtins.gh_actions_lock
 }
 
 hooks {
