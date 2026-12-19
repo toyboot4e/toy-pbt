@@ -1,7 +1,14 @@
 amends "hk:/Config.pkl"
 
 local formatSteps = new Mapping<String, Step> {
+  ["tynix"] {
+    glob = List("flake.tynix", "tynix.config.tynix", "types/**/*.d.tynix")
+    check = "tynix compile flake.tynix | treefmt --stdin flake.nix | diff -u flake.nix -"
+    fix = "tynix compile flake.tynix -o flake.nix && treefmt flake.nix"
+    stage = List("flake.nix")
+  }
   ["treefmt"] {
+    depends = List("tynix")
     glob = List("**/*")
     check = "treefmt --ci {{files}}"
     fix = "treefmt {{files}}"
