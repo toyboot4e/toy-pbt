@@ -35,6 +35,25 @@
               treefmt
               tynixPkg
               ;
+            doctestCabal = pkgs.writeShellApplication {
+              name = "doctest-cabal";
+              runtimeInputs = [
+                pkgs.haskellPackages.doctest
+                pkgs.gnused
+              ];
+              text = ''
+                args=()
+                for a in "$@"; do
+                  if [[ $a == @* ]]; then
+                    mapfile -t rsp < <(sed 's/\\\(.\)/\1/g' "''${a#@}")
+                    args+=("''${rsp[@]}")
+                  else
+                    args+=("$a")
+                  fi
+                done
+                exec doctest "''${args[@]}"
+              '';
+            };
             tynixCheck = pkgs.writeShellApplication {
               name = "tynix-check";
               runtimeInputs = [
@@ -63,6 +82,7 @@
           treefmt,
           tynixPkg,
           tynixCheck,
+          doctestCabal,
           ...
         }:
         {
@@ -73,8 +93,11 @@
               haskell-language-server
               treefmt.wrapper
               pkgs.hk
+              pkgs.just
+              pkgs.watchexec
               tynixPkg
               tynixCheck
+              doctestCabal
             ];
             shellHook = ''
               ln -sfn ${tynix}/registry .tynix-registry

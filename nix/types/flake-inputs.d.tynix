@@ -20,4 +20,5 @@ type SystemArgs = {
   treefmt :: TreefmtBuild;
   tynixPkg :: NixpkgsDerivation;
   tynixCheck :: NixpkgsDerivation;
+  doctestCabal :: NixpkgsDerivation;
 };
