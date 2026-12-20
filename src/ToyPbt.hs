@@ -19,7 +19,7 @@ module ToyPbt
     check,
     checkWith,
     runGen,
-    draw,
+    chooseUpTo,
     bool,
     int,
     element,
@@ -75,36 +75,36 @@ runGen :: Gen a -> Seed -> a
 runGen (Gen g) seed = fst (g seed)
 
 -- | A number in @[0, n]@.
-draw :: Word64 -> Gen Word64
-draw n = Gen $ \s ->
+chooseUpTo :: Word64 -> Gen Word64
+chooseUpTo n = Gen $ \s ->
   let (x, s1) = splitMix s
       v = if n == maxBound then x else x `mod` (n + 1)
    in (v, s1)
 
 -- | 'True' or 'False' with equal probability.
 bool :: Gen Bool
-bool = (== 1) <$> draw 1
+bool = (== 1) <$> chooseUpTo 1
 
 -- | An integer in @[lo, hi]@, uniformly. Errors if @lo > hi@.
 int :: (HasCallStack) => Int -> Int -> Gen Int
 int lo hi
   | lo > hi = error "ToyPbt.int: empty range"
   | otherwise = do
-      d <- draw (fromIntegral hi - fromIntegral lo)
+      d <- chooseUpTo (fromIntegral hi - fromIntegral lo)
       pure (lo + fromIntegral d)
 
 -- | One of the given values, uniformly. Errors on an empty list.
 element :: (HasCallStack) => [a] -> Gen a
 element [] = error "ToyPbt.element: empty list"
 element xs = do
-  i <- draw (fromIntegral (length xs - 1))
+  i <- chooseUpTo (fromIntegral (length xs - 1))
   pure (xs !! fromIntegral i)
 
 -- | A list of values from the given generator. Stops with probability 1/4 before
 -- each element: mean length 3.
 list :: Gen a -> Gen [a]
 list g = do
-  continue <- draw 3
+  continue <- chooseUpTo 3
   case continue of
     0 -> pure []
     _ -> (:) <$> g <*> list g
